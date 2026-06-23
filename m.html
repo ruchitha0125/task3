@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ApexPlanet Task 3</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f4f4f4;
+}
+
+header{
+background:teal;
+color:white;
+padding:20px;
+text-align:center;
+}
+
+.container{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+padding:20px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,.2);
+}
+
+button{
+padding:10px 20px;
+margin-top:10px;
+background:teal;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#006666;
+}
+
+.option{
+display:block;
+margin:10px 0;
+}
+
+#result{
+font-weight:bold;
+margin-top:10px;
+}
+
+#joke{
+margin-top:15px;
+font-size:18px;
+}
+
+@media(max-width:768px){
+.container{
+grid-template-columns:1fr;
+}
+
+header{
+font-size:18px;
+}
+
+.card{
+padding:15px;
+}
+}
+</style>
+
+</head>
+<body>
+
+<header>
+<h1>ApexPlanet Task 3</h1>
+<p>Responsive Design | JavaScript Quiz | API Fetch</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>JavaScript Quiz</h2>
+
+<p><b>Which language is used to style web pages?</b></p>
+
+<label class="option"><input type="radio" name="q1" value="HTML"> HTML</label>
+
+<label class="option"><input type="radio" name="q1" value="CSS"> CSS</label>
+
+<label class="option"><input type="radio" name="q1" value="Java"> Java</label>
+
+<button onclick="checkAnswer()">Submit</button>
+
+<p id="result"></p>
+
+</div>
+
+<div class="card">
+
+<h2>Random Joke (Public API)</h2>
+
+<button onclick="getJoke()">Get Joke</button>
+
+<p id="joke">Click the button to load a joke.</p>
+
+</div>
+
+</div>
+
+<script>
+
+function checkAnswer(){
+
+let answer=document.querySelector('input[name="q1"]:checked');
+
+if(answer==null){
+document.getElementById("result").innerHTML="Please select an answer.";
+document.getElementById("result").style.color="red";
+return;
+}
+
+if(answer.value=="CSS"){
+document.getElementById("result").innerHTML="Correct Answer!";
+document.getElementById("result").style.color="green";
+}
+else{
+document.getElementById("result").innerHTML="Wrong Answer!";
+document.getElementById("result").style.color="red";
+}
+
+}
+
+async function getJoke(){
+
+let response=await fetch("https://official-joke-api.appspot.com/random_joke");
+
+let data=await response.json();
+
+document.getElementById("joke").innerHTML=data.setup+"<br><br><b>"+data.punchline+"</b>";
+
+}
+
+</script>
+
+</body>
+</html>
